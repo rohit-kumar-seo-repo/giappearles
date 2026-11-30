@@ -120,8 +120,8 @@ export function onlinePaymentsEnabled() {
 function razorpayCredentialsIfConfigured() {
   const allowTestAliases = process.env.VERCEL_ENV !== 'production';
   return {
-    keyId: process.env.RAZORPAY_KEY_ID?.trim() || (allowTestAliases ? process.env.RAZORPAY_TEST_API?.trim() : '') || '',
-    keySecret: process.env.RAZORPAY_KEY_SECRET?.trim() || (allowTestAliases ? process.env.RAZORPAY_TEST_SECRET?.trim() : '') || '',
+    keyId: process.env.RAZORPAY_KEY_ID?.trim() || process.env.RAZORPAY_API_KEY?.trim() || (allowTestAliases ? process.env.RAZORPAY_TEST_API?.trim() : '') || '',
+    keySecret: process.env.RAZORPAY_KEY_SECRET?.trim() || process.env.RAZORPAY_SECRET_KEY?.trim() || (allowTestAliases ? process.env.RAZORPAY_TEST_SECRET?.trim() : '') || '',
   };
 }
 
