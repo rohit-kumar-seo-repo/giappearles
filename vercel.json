@@ -10,6 +10,18 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/",
+      "destination": "/maintenance.html"
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/maintenance.html"
+    },
+    {
+      "source": "/login.html",
+      "destination": "/maintenance.html"
     }
   ]
 }

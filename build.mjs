@@ -10,6 +10,7 @@ const outputDirectory = path.join(projectRoot, 'dist');
 
 const requiredFiles = [
   'index.html',
+  'maintenance.html',
   'admin.html',
   'login.html',
   'styles.css',

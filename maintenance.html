@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4ede7">
+  <meta name="description" content="GI Apparel is getting a thoughtful refresh. Our next chapter is on its way.">
+  <title>Coming Soon | GI Apparel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #f4ede7;
+      --paper: #fffdfa;
+      --burgundy: #6b1f2d;
+      --ink: #2e1019;
+      --muted: #765d62;
+      --line: #e8d9d4;
+      --rose: #ead8d2;
+      --font-ui: Outfit, Arial, sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      font: 400 16px/1.5 var(--font-ui);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 10%, rgba(234,216,210,.7), transparent 34%),
+        radial-gradient(ellipse at 94% 90%, rgba(228,206,197,.48), transparent 34%),
+        var(--cream);
+    }
+    .maintenance-card {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      width: min(1240px, 100%);
+      min-height: min(780px, calc(100svh - 56px));
+      padding: clamp(24px, 4.3vw, 56px) clamp(24px, 5.6vw, 72px) 30px;
+      overflow: hidden;
+      border: 1px solid rgba(107,31,45,.12);
+      border-radius: 28px;
+      background: rgba(255,253,250,.88);
+      box-shadow: 0 24px 80px rgba(76,37,42,.09);
+    }
+    .maintenance-card::before,
+    .maintenance-card::after {
+      position: absolute;
+      z-index: -1;
+      width: 340px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(107,31,45,.08);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .maintenance-card::before { top: -230px; right: 17%; }
+    .maintenance-card::after { bottom: -270px; left: 20%; width: 410px; }
+    .topbar, .bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--burgundy); text-decoration: none; }
+    .brand-mark { font-size: 34px; line-height: .9; font-weight: 700; letter-spacing: -.09em; }
+    .brand-name { padding-left: 9px; border-left: 1px solid var(--line); font-size: 11px; font-weight: 700; letter-spacing: .24em; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.62);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--burgundy); box-shadow: 0 0 0 4px rgba(107,31,45,.1); animation: breathe 2.8s ease-in-out infinite; }
+    .main-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(300px, .98fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 78px);
+      padding: 30px 0 38px;
+    }
+    .copy { position: relative; z-index: 1; max-width: 590px; }
+    .eyebrow { margin: 0 0 22px; color: var(--burgundy); font-size: 12px; font-weight: 700; letter-spacing: .2em; }
+    h1 {
+      max-width: 11ch;
+      margin: 0;
+      color: var(--burgundy);
+      font: 500 clamp(3.25rem, 6.8vw, 6.4rem)/.99 var(--font-display);
+      letter-spacing: -.055em;
+    }
+    h1 em { color: #9c6c73; font-weight: 500; }
+    .description { max-width: 43ch; margin: 25px 0 0; color: var(--muted); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.75; }
+    .actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 34px; }
+    .instagram-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 0 23px;
+      border: 1px solid var(--burgundy);
+      border-radius: 999px;
+      color: #fffdfa;
+      background: var(--burgundy);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .045em;
+      text-decoration: none;
+      transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+    }
+    .instagram-link:hover { transform: translateY(-2px); background: #511622; box-shadow: 0 10px 24px rgba(107,31,45,.18); }
+    .instagram-link:focus-visible { outline: 3px solid #cfae9d; outline-offset: 4px; }
+    .arrow { font-size: 18px; line-height: 1; transition: transform .22s ease; }
+    .instagram-link:hover .arrow { transform: translateX(3px); }
+    .fine-print { margin: 18px 0 0; color: #927a7d; font-size: 12px; }
+    .loom { position: relative; display: grid; place-items: center; width: min(100%, 490px); aspect-ratio: 1; justify-self: center; }
+    .loom::before, .loom::after { position: absolute; inset: 7%; border: 1px solid rgba(107,31,45,.13); border-radius: 50%; content: ""; }
+    .loom::after { inset: 15%; border-style: dashed; border-color: rgba(107,31,45,.14); animation: rotate 72s linear infinite; }
+    .loom svg { position: relative; z-index: 1; width: 92%; height: 92%; overflow: visible; animation: float 7s ease-in-out infinite; }
+    .ring { fill: none; stroke: #d8bdb5; stroke-width: 1.2; }
+    .stitch-ring { fill: none; stroke: #ba8c8c; stroke-width: 1.2; stroke-dasharray: 2 8; }
+    .garment-line { fill: none; stroke: var(--burgundy); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.3; }
+    .thread { fill: none; stroke: #b88c83; stroke-linecap: round; stroke-width: 1.7; stroke-dasharray: 12 7; animation: stitch 8s linear infinite; }
+    .needle { stroke: #9c6c73; stroke-width: 2.3; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: needle 5s ease-in-out infinite; }
+    .orbit-dot { fill: var(--burgundy); transform-box: fill-box; transform-origin: center; animation: orbit 16s linear infinite; }
+    .loom-caption { position: absolute; right: 2%; bottom: 11%; z-index: 2; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .2em; }
+    .caption-line { width: 34px; height: 1px; background: #cda9a2; }
+    .bottom-bar { padding-top: 20px; border-top: 1px solid var(--line); color: #8b7276; font-size: 11px; letter-spacing: .08em; }
+    .bottom-bar p { margin: 0; }
+    .bottom-mark { color: var(--burgundy); font-weight: 700; letter-spacing: .2em; }
+    @keyframes breathe { 50% { box-shadow: 0 0 0 7px rgba(107,31,45,.04); opacity: .72; } }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes stitch { to { stroke-dashoffset: -152; } }
+    @keyframes needle { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-4px); } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @media (max-width: 760px) {
+      body { padding: 12px; }
+      .maintenance-card { min-height: calc(100svh - 24px); padding: 23px 22px 20px; border-radius: 22px; }
+      .brand-mark { font-size: 31px; }
+      .status-pill { min-height: 34px; padding-inline: 11px; font-size: 9px; letter-spacing: .1em; }
+      .main-content { grid-template-columns: 1fr; gap: 4px; padding: 24px 0 26px; }
+      .loom { grid-row: 1; width: min(72vw, 300px); margin: -10px auto -8px; }
+      .loom-caption { right: -1%; bottom: 10%; font-size: 8px; }
+      .copy { grid-row: 2; text-align: center; margin-inline: auto; }
+      .eyebrow { margin-bottom: 14px; font-size: 10px; }
+      h1 { max-width: 12ch; margin-inline: auto; font-size: clamp(3rem, 12vw, 4.5rem); }
+      .description { max-width: 34ch; margin: 17px auto 0; font-size: 15px; line-height: 1.65; }
+      .actions { justify-content: center; margin-top: 25px; }
+      .instagram-link { min-height: 50px; }
+      .fine-print { margin-top: 14px; }
+      .bottom-bar { align-items: flex-start; flex-direction: column; gap: 10px; padding-top: 16px; font-size: 10px; }
+    }
+    @media (max-width: 380px) {
+      .maintenance-card { padding-inline: 17px; }
+      .status-pill { gap: 7px; padding-inline: 9px; font-size: 8px; }
+      h1 { font-size: 2.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="maintenance-card">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="GI Apparel">
+        <span class="brand-mark">GI</span>
+        <span class="brand-name">APPAREL</span>
+      </a>
+      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> A thoughtful refresh</span>
+    </header>
+
+    <section class="main-content" aria-labelledby="page-title">
+      <div class="copy">
+        <p class="eyebrow">A little pause, a lovely return</p>
+        <h1 id="page-title">A little something <em>is on its way.</em></h1>
+        <p class="description">We’re refreshing GI Apparel with the same care we put into every piece. Our next chapter is taking shape, and we can’t wait to share it with you.</p>
+        <div class="actions">
+          <a class="instagram-link" href="https://www.instagram.com/giapparelofficial/" target="_blank" rel="noopener noreferrer">
+            Follow along on Instagram <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="fine-print">Thank you for being here. We’ll be back soon.</p>
+      </div>
+
+      <div class="loom" aria-hidden="true">
+        <svg viewBox="0 0 420 420" role="presentation">
+          <circle class="ring" cx="210" cy="210" r="163" />
+          <circle class="stitch-ring" cx="210" cy="210" r="143" />
+          <path class="thread" d="M84 230 C111 119 167 91 210 143 C252 193 300 123 336 170 C371 217 309 289 257 260 C208 233 181 294 120 292 C91 291 75 263 84 230Z" />
+          <path class="garment-line" d="M181 168 L144 194 L166 206 L154 299 L266 299 L254 206 L276 194 L239 168 M181 168 L210 188 L239 168 M181 168 C183 149 196 139 210 139 C224 139 237 149 239 168 M166 206 L254 206" />
+          <path class="garment-line" d="M184 299 L177 319 L243 319 L236 299" />
+          <path class="needle" d="M297 110 L326 83 M292 115 L297 110" />
+          <circle class="orbit-dot" cx="210" cy="47" r="4" />
+        </svg>
+        <span class="loom-caption"><span class="caption-line"></span> Made with care</span>
+      </div>
+    </section>
+
+    <footer class="bottom-bar">
+      <p>New season. New stories. Coming soon.</p>
+      <p class="bottom-mark">GI APPAREL</p>
+    </footer>
+  </main>
+</body>
+</html>
