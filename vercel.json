@@ -2,6 +2,23 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/maintenance.html",
+      "permanent": false
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/maintenance.html",
+      "permanent": false
+    },
+    {
+      "source": "/login.html",
+      "destination": "/maintenance.html",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/supabase-config.js",
@@ -10,18 +27,6 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
-    },
-    {
-      "source": "/",
-      "destination": "/maintenance.html"
-    },
-    {
-      "source": "/products/:path*",
-      "destination": "/maintenance.html"
-    },
-    {
-      "source": "/login.html",
-      "destination": "/maintenance.html"
     }
   ]
 }
