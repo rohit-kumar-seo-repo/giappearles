@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ede7">
+  <meta name="robots" content="index,follow">
+  <title>About Us | GI Apparel</title>
+  <meta name="description" content="Meet Gargi Vardhan, founder of GI Apparel, and discover the story and mission behind the brand: you imagine, we create.">
+  <link rel="canonical" href="https://giapparel.in/about-us">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GI Apparel">
+  <meta property="og:title" content="About Us | GI Apparel">
+  <meta property="og:description" content="The story behind GI Apparel: designer-feel fashion shaped by imagination, comfort and care.">
+  <meta property="og:url" content="https://giapparel.in/about-us">
+  <meta property="og:image" content="https://giapparel.in/assets/images/optimized/main%20photo.jpg">
+  <meta property="og:image:alt" content="A GI Apparel floral dress photographed in a garden courtyard">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .about-page-main { width: min(1320px, 100%); margin: 0 auto; padding: 28px 32px 88px; }
+    .about-breadcrumb { display: flex; align-items: center; gap: 10px; color: var(--color-text-muted); font-size: 13px; }
+    .about-breadcrumb a { color: inherit; text-decoration: none; }
+    .about-breadcrumb a:hover { color: var(--color-accent-maroon); text-decoration: underline; text-underline-offset: 3px; }
+    .about-hero { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(340px, .96fr); align-items: center; gap: clamp(36px, 7vw, 96px); padding: 44px 0 86px; }
+    .about-hero-copy { max-width: 660px; animation: about-rise .7s ease both; }
+    .about-eyebrow { margin-bottom: 18px; color: var(--color-accent-maroon); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .about-title { max-width: 11ch; color: var(--color-text-dark); font-family: var(--font-serif); font-size: clamp(3.6rem, 7vw, 7.2rem); font-weight: 500; letter-spacing: -.055em; line-height: .98; }
+    .about-title em { color: var(--color-accent-maroon); font-weight: 500; }
+    .about-lede { max-width: 56ch; margin-top: 27px; color: var(--color-text-muted); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.7; }
+    .about-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 8px solid rgba(255,255,255,.68); border-radius: 18px; background: var(--color-bg-cream); box-shadow: 0 22px 60px rgba(46,16,25,.12); animation: about-rise .8s .12s ease both; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
+    .about-photo-caption { position: absolute; right: 14px; bottom: 14px; left: 14px; padding: 11px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; color: #fff; background: rgba(46,16,25,.52); font-size: 12px; letter-spacing: .03em; backdrop-filter: blur(8px); }
+    .about-story { display: grid; grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr); gap: clamp(30px, 7vw, 100px); padding: 60px 0; border-top: 1px solid var(--color-border); }
+    .about-section-kicker { margin-bottom: 12px; color: var(--color-accent-maroon); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .about-section-title { max-width: 10ch; color: var(--color-text-dark); font-family: var(--font-serif); font-size: clamp(2.3rem, 4vw, 4rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+    .about-story-copy { max-width: 720px; color: var(--color-text-muted); font-size: 16px; line-height: 1.85; }
+    .about-story-copy p + p { margin-top: 18px; }
+    .about-quote { margin-top: 29px; padding: 3px 0 3px 20px; border-left: 2px solid var(--color-accent-maroon); color: var(--color-accent-maroon); font-family: var(--font-serif); font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-style: italic; line-height: 1.25; }
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 26px 0 64px; }
+    .about-pillar { min-height: 230px; padding: clamp(25px, 4vw, 46px); border: 1px solid var(--color-border); border-radius: 14px; background: rgba(255,255,255,.6); }
+    .about-pillar h2 { margin-bottom: 17px; color: var(--color-accent-maroon); font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.7rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+    .about-pillar p { max-width: 48ch; color: var(--color-text-muted); font-size: 16px; line-height: 1.75; }
+    .about-pillar-mission { border-color: var(--color-accent-maroon); color: #fff; background: var(--color-accent-maroon); }
+    .about-pillar-mission .about-section-kicker, .about-pillar-mission h2, .about-pillar-mission p { color: #fff; }
+    .about-welcome { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: clamp(28px, 5vw, 56px); border-radius: 16px; background: var(--color-bg-cream); }
+    .about-welcome h2 { color: var(--color-text-dark); font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 500; letter-spacing: -.04em; }
+    .about-welcome p { margin-top: 8px; color: var(--color-text-muted); font-size: 16px; }
+    .about-collection-link { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 52px; padding: 0 25px; border-radius: 999px; color: #fff; background: var(--color-accent-maroon); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; transition: transform .25s ease, background .25s ease; }
+    .about-collection-link:hover { transform: translateY(-2px); background: var(--color-accent-maroon-dark); }
+    @keyframes about-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) {
+      .about-page-main { padding: 20px 16px 60px; }
+      .about-hero { grid-template-columns: 1fr; gap: 29px; padding: 30px 0 54px; }
+      .about-title { max-width: 10ch; font-size: clamp(3.5rem, 14vw, 5rem); }
+      .about-lede { margin-top: 18px; font-size: 17px; }
+      .about-photo { width: min(100%, 520px); margin-inline: auto; aspect-ratio: 4 / 4.6; }
+      .about-story { grid-template-columns: 1fr; gap: 20px; padding: 42px 0; }
+      .about-section-title { max-width: 14ch; }
+      .about-pillars { grid-template-columns: 1fr; gap: 13px; padding: 15px 0 42px; }
+      .about-pillar { min-height: auto; padding: 27px 24px; }
+      .about-welcome { align-items: flex-start; flex-direction: column; gap: 22px; padding: 27px 23px; }
+      .about-collection-link { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-hero-copy, .about-photo { animation: none; }
+      .about-collection-link { transition: none; }
+    }
+  </style>
+</head>
+<body class="storefront-page about-page-shell">
+  %%SHARED_HEADER%%
+
+  <main class="about-page-main">
+    <nav class="about-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About Us</span>
+    </nav>
+
+    <section class="about-hero" aria-labelledby="aboutTitle">
+      <div class="about-hero-copy">
+        <p class="about-eyebrow">The story behind GI Apparel</p>
+        <h1 class="about-title" id="aboutTitle">You imagine,<br><em>we create.</em></h1>
+        <p class="about-lede">I’m Gargi Vardhan, the founder of GI Apparel. My love for fashion started in childhood. I was always fascinated by designer clothes and wondered how those silhouettes and patterns were made.</p>
+      </div>
+      <figure class="about-photo">
+        <img src="/assets/images/optimized/main%20photo.jpg" alt="A white and blue floral GI Apparel dress photographed in a garden courtyard" width="1450" height="1080" fetchpriority="high" decoding="async">
+        <figcaption class="about-photo-caption">A little imagination, made real.</figcaption>
+      </figure>
+    </section>
+
+    <section class="about-story" aria-labelledby="aboutStoryTitle">
+      <div>
+        <p class="about-section-kicker">A little beginning</p>
+        <h2 class="about-section-title" id="aboutStoryTitle">Made from a love of making.</h2>
+      </div>
+      <div class="about-story-copy">
+        <p>Those clothes felt out of reach to me, so I started creating my own versions at home using old dupattas, sarees and clothes. They weren’t perfect, but the happiness I felt wearing something I had created was different. Whenever someone asked, “Did you make this?” that feeling stayed with me.</p>
+        <p>That little beginning eventually turned into the dream of GI Apparel: creating dresses that make someone feel, “This is exactly what I’ve always wanted to wear.” For us, fashion isn’t just about trends; it’s about turning your imagination into something real.</p>
+        <blockquote class="about-quote">“You imagine, we create.”</blockquote>
+      </div>
+    </section>
+
+    <section class="about-pillars" aria-label="The meaning and mission of GI Apparel">
+      <article class="about-pillar">
+        <p class="about-section-kicker">The name</p>
+        <h2>What does GI mean?</h2>
+        <p>The name GI comes from the first and last letters of my name, Gargi. It became my statement and my brand.</p>
+      </article>
+      <article class="about-pillar about-pillar-mission">
+        <p class="about-section-kicker">Our mission</p>
+        <h2>Beautiful, comfortable and within reach.</h2>
+        <p>To make designer-feel fashion accessible and affordable, while staying true to quality, comfort and each girl’s unique imagination.</p>
+      </article>
+    </section>
+
+    <section class="about-welcome" aria-labelledby="aboutWelcomeTitle">
+      <div>
+        <h2 id="aboutWelcomeTitle">Welcome to GI Apparel.</h2>
+        <p>We’re still growing, still learning. Having you be a part of this journey means so much to us.</p>
+      </div>
+      <a class="about-collection-link" href="/#catalog">Explore the collection <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  %%SHARED_POLICY_MODALS%%
+  %%SHARED_FOOTER%%
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+  <script src="/supabase.js"></script>
+  <script type="module" src="/storefront-auth.js"></script>
+</body>
+</html>

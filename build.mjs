@@ -59,6 +59,7 @@ for (const file of requiredFiles) {
 // Generate an indexable static product page for each catalog item.
 const productPageTemplate = await readFile(path.join(projectRoot, 'product-page.template.html'), 'utf8');
 const homepageTemplate = await readFile(path.join(projectRoot, 'index.html'), 'utf8');
+const aboutPageTemplate = await readFile(path.join(projectRoot, 'about-us.template.html'), 'utf8');
 const productPageFiles = [];
 const slugForProduct = (product) => product.name.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const escapeHtml = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -121,6 +122,18 @@ const sharedPolicyModals = [
   extractSection(homepageTemplate, '  <!-- Shipping & Delivery Policy -->', '  <!-- Terms & Conditions Modal -->'),
   extractSection(homepageTemplate, '  <!-- Terms & Conditions Modal -->', '  <!-- ==========================================\n       7. QUICK VIEW MODAL')
 ].join('\n\n');
+
+const aboutPageReplacements = {
+  '%%SHARED_HEADER%%': sharedHeader,
+  '%%SHARED_POLICY_MODALS%%': sharedPolicyModals,
+  '%%SHARED_FOOTER%%': sharedFooter
+};
+let aboutPageHtml = aboutPageTemplate;
+for (const [token, replacement] of Object.entries(aboutPageReplacements)) {
+  aboutPageHtml = aboutPageHtml.replaceAll(token, replacement);
+}
+const aboutPageOutput = 'about-us.html';
+await writeFile(path.join(outputDirectory, aboutPageOutput), aboutPageHtml, 'utf8');
 
 for (const product of clientProducts) {
   const slug = slugForProduct(product);
@@ -203,7 +216,7 @@ for (const product of clientProducts) {
 const productUrls = clientProducts.map((product) => '  <url><loc>https://giapparel.in/products/' + slugForProduct(product) + '/</loc></url>').join('\n');
 await writeFile(
   path.join(outputDirectory, 'sitemap.xml'),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://giapparel.in/</loc></url>\n' + productUrls + '\n</urlset>\n',
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://giapparel.in/</loc></url>\n  <url><loc>https://giapparel.in/about-us</loc></url>\n' + productUrls + '\n</urlset>\n',
   'utf8'
 );
 
@@ -224,8 +237,8 @@ await cp(
 );
 
 // Fail the build if a page or stylesheet points at an image that is not deployed.
-for (const file of ['index.html', 'login.html', 'styles.css', 'data.js', 'app.js', 'product.js', ...productPageFiles]) {
-  const sourcePath = productPageFiles.includes(file) ? path.join(outputDirectory, file) : path.join(projectRoot, file);
+for (const file of ['index.html', 'login.html', 'styles.css', 'data.js', 'app.js', 'product.js', aboutPageOutput, ...productPageFiles]) {
+  const sourcePath = file === aboutPageOutput || productPageFiles.includes(file) ? path.join(outputDirectory, file) : path.join(projectRoot, file);
   const source = await readFile(sourcePath, 'utf8');
   for (const [reference] of source.matchAll(/assets\/images\/[^"'`()\n,]+?\.(?:jpe?g|png|webp|svg)/g)) {
     const relative = decodeURIComponent(reference);
