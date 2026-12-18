@@ -52,7 +52,7 @@ Create a GitHub repository with `main` as its production branch, then import tha
 
 The private owner dashboard is available at **https://giapparel.in/admin**. It uses the existing `/api/admin` serverless route and the password stored in Vercel as `ADMIN_PASSWORD`; the dashboard keeps its copy only in the current browser tab session.
 
-In Vercel, add `ADMIN_PASSWORD` to the **Production** environment with at least 12 characters. Keep it out of Git, source files, chat, and `.env` files. To change it, replace the value in **Project → Settings → Environment Variables**, then redeploy Production so the serverless function picks up the new value. The Log out button clears the tab's session copy.
+In Vercel, add `ADMIN_PASSWORD` to the **Production** environment with at least 11 characters. Use a long, unique password for best protection. Keep it out of Git, source files, chat, and `.env` files. To change it, replace the value in **Project → Settings → Environment Variables**, then redeploy Production so the serverless function picks up the new value. The Log out button clears the tab's session copy.
 
 ## Domain and HTTPS
 

@@ -36,6 +36,13 @@ test('isAdminRequest accepts the configured password and rejects other values', 
   assert.equal(isAdminRequest(request('GET', { 'x-admin-password': [TEST_PASSWORD] })), false);
 });
 
+test('admin password accepts 11 characters and rejects shorter values', () => {
+  process.env.ADMIN_PASSWORD = 'abcdefghijk';
+  assert.equal(isAdminRequest(request('GET', { 'x-admin-password': 'abcdefghijk' })), true);
+  process.env.ADMIN_PASSWORD = 'abcdefghij';
+  assert.equal(isAdminRequest(request('GET', { 'x-admin-password': 'abcdefghij' })), false);
+});
+
 test('admin handler returns 401 without a password', async () => {
   const res = response();
   await adminHandler(request('GET'), res);

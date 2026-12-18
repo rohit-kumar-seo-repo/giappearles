@@ -15,7 +15,7 @@ const ORDER_FIELDS = 'id,order_number,created_at,customer,items,item_subtotal_pa
 export function isAdminRequest(request) {
   const expected = process.env.ADMIN_PASSWORD?.trim();
   const given = request.headers['x-admin-password'];
-  if (!expected || expected.length < 12 || typeof given !== 'string') return false;
+  if (!expected || expected.length < 11 || typeof given !== 'string') return false;
   const digest = (value) => createHash('sha256').update(value).digest();
   return timingSafeEqual(digest(given), digest(expected));
 }
